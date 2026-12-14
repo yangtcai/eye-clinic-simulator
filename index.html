@@ -2442,7 +2442,7 @@ function viewport(id,controls,paint){
  svg.addEventListener('pointermove',e=>{if(drag){x=drag[2]-(e.clientX-drag[0])/scale;y=drag[3]-(e.clientY-drag[1])/scale;render()}});
  svg.addEventListener('lostpointercapture',()=>drag=null);
  new ResizeObserver(render).observe(svg);
- return {set(a,b){w=a;h=b;reset()},render,go(p,f){[x,y]=p;z=f;render()},get scale(){return scale}}
+ return {set(a,b){w=a;h=b;reset()},render,go(p,f){[x,y]=p;z=f;render()},get scale(){return scale},get camera(){return [[x,y],z]}}
 }
 const map=$('map'),viewPort=viewport('map','viewTools',drawScene);
 const world=p=>view==='iso'?iso(p):p;
